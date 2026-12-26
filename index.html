@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angel's Room</title>
+<meta name="description" content="Stay a little, the tea is still warm. Come look around Angel's room.">
+<meta property="og:title" content="Angel's Room">
+<meta property="og:description" content="Stay a little, the tea is still warm.">
+<meta property="og:image" content="https://angelasiuli.github.io/Introduction_Angel/assets/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Mystery+Quest&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="scroller" tabindex="0" aria-label="Angel's room. Scroll sideways to look around.">
+  <div id="stage">
+    <img class="room" src="assets/room.webp" alt="">
+  </div>
+</main>
+
+<button id="music" type="button" aria-pressed="false" aria-label="Play music">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M9 19h7l10-9v28l-10-9H9z" fill="currentColor"/>
+    <g class="waves" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M31 18q5 6 0 12"/><path d="M36 13q10 11 0 22"/></g>
+    <path class="slash" d="M31 18l11 12M42 18L31 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="counter" role="status">secrets <b id="found">0</b>/5</div>
+<audio id="song" src="assets/music.mp3" loop preload="none"></audio>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="lace">
+    <svg class="bow" viewBox="0 0 220 150" aria-hidden="true">
+      <g fill="#aedbff" stroke="#5c78aa" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M110 50L8 4 0 55 14 96z"/><path d="M110 50L212 4l8 51-14 41z"/>
+        <path d="M102 60L48 142l28-8 12 20 22-84z"/><path d="M118 60l54 82-28-8-12 20-22-84z"/>
+        <circle cx="110" cy="50" r="24" fill="#96c8f5"/>
+      </g>
+    </svg>
+    <div class="inner">
+      <button class="x" type="button" data-close-intro aria-label="Close">&#10005;</button>
+      <h1 id="introTitle">hi there!</h1>
+      <p class="sub">welcome to my little room</p>
+      <p>look around, scroll to the side<br>click the things you like<br>five secrets are hiding here</p>
+      <button class="okay" type="button" id="okay">okay!</button>
+      <div class="timer" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<dialog id="pop" aria-labelledby="popTitle">
+  <button class="x" type="button" id="popX" aria-label="Close">&#10005;</button>
+  <h2 id="popTitle"></h2>
+  <div id="popBody"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
