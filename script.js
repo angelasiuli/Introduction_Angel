@@ -59,10 +59,10 @@ const POPS = {
   apple: ["secret found", `<p>I have a genuine fear of worms.</p>`, true],
   mic: ["secret found", `<p>I sing a lot. Like, a lot a lot.</p><div class="shots">${shot("sing_win", "choir competition")}${shot("sing_friends", "choir friends")}${shot("sing_mirror", "backstage")}</div>`, true],
   years: ["case file: college", `<p>Mini college years in photos</p><ol class="case">
-    <li><h3>Year 1</h3><p>Choir and singer</p><div class="shots">${shot("sing_win", "competition day")}${shot("sing_friends", "choir friends")}</div></li>
+    <li><h3>Year 1</h3><p>Choir and singing jobs</p><div class="shots">${shot("sing_win", "competition day")}${shot("sing_friends", "choir friends")}</div></li>
     <li><h3>Year 2</h3><p>Volunteering and committee</p><div class="shots">${shot("volunteer", "eco brick project")}${shot("committee", "committee days")}</div></li>
     <li><h3>Year 3</h3><p>Joining organizations, China exchange</p><div class="shots">${shot("china", "China")}${shot("consulting", "consulting")}</div></li>
-    <li><h3>Year 4</h3><p>Now!! FFL and thesis</p><div class="shots">${shot("ffl", "FFL")}${shot("college", "thesis era")}</div></li></ol>`],
+    <li><h3>Year 4</h3><p>Now!! XL FFL and thesis</p><div class="shots">${shot("ffl", "XL FFL")}${shot("college", "thesis era")}</div></li></ol>`],
   gift: ["secret found", `<img class="big" src="assets/gift.webp" alt="A handmade blue and white flower bouquet"><p>I love making handmade gifts.</p>`, true],
   all: ["you know too much", `<p>Okay, you found all five. Now you have to DM me.</p><div class="links">${IG}</div>`],
 };
