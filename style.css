@@ -150,6 +150,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .case li::before { content: ""; position: absolute; left: 14px; top: -9px; width: 14px; height: 14px; border-radius: 50%; background: #c82846; border: 2px solid #5c2828; }
 .case li + li::after { content: ""; position: absolute; left: 20px; top: -16px; height: 9px; border-left: 3px dashed #c82846; }
 .case h3 { font: 400 24px "Mystery Quest", cursive; color: var(--berry); }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px; }
+.tabs button { font-weight: 700; background: #ffeef4; border: 2px solid var(--pink); border-radius: 99px; padding: 3px min(14px, 2.6vw); }
+.tabs button[aria-pressed="true"] { background: var(--berry); border-color: var(--berry); color: #fff; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .links a { background: var(--berry); color: #fff; text-decoration: none; font-weight: 700; padding: 4px 18px; border-radius: 99px; }
 .links a:hover { background: #781e46; }

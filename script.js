@@ -23,9 +23,20 @@ const SPOTIFY = link("https://open.spotify.com/user/7a5bouipt01go0jhnrobn4ihn", 
 
 /* what each thing says when clicked */
 const POPS = {
-  about: ["hi, i'm Angel", `<p>I'm a 7th semester (turning 8th soon) Information Systems student at Institut Teknologi Sepuluh Nopember, Surabaya.</p>
-    <p>INFJ / ENFJ, depending on the day.</p>
-    <p>I love meeting new people, so yes, please reach out. I wanna get to know you, we might be besties.</p><div class="links">${IG}${IN}</div>`],
+  about: ["hi, i'm Angel", `<div class="tabs">
+      <button type="button" data-tab="me" aria-pressed="true">me</button><button type="button" data-tab="values" aria-pressed="false">values</button><button type="button" data-tab="likes" aria-pressed="false">likes</button><button type="button" data-tab="dislikes" aria-pressed="false">dislikes</button></div>
+    <section data-panel="me"><p>I'm a 7th semester (turning 8th soon) Information Systems student at Institut Teknologi Sepuluh Nopember, Surabaya.</p>
+      <p>INFJ / ENFJ, depending on the day.</p>
+      <p>I love meeting new people, so yes, please reach out. I wanna get to know you, we might be besties.</p>
+      <p><b>Academics?</b> Check my LinkedIn.</p><div class="links">${IG}${IN}</div></section>
+    <section data-panel="values" hidden><ul>
+      <li>I love abstract convos as much as I love normal convos. Wanna talk about metaphysics?</li>
+      <li>I'm an empath. Be kind to others.</li>
+      <li>Lowkey a try hard (I give up on being nonchalant haha). I want to put effort and love in everything I do.</li>
+      <li>I love healthy competition. I'm quite a competitive person, but sportsmanship is no. 1.</li>
+      <li>I don't gatekeep, besides my fav underground artists lol. Let's grow together!!</li></ul></section>
+    <section data-panel="likes" hidden><ul><li>COFFEE, samyang and soto</li><li>Cats</li><li>Meeting new people</li><li>Learning new things (I love learning)</li></ul></section>
+    <section data-panel="dislikes" hidden><ul><li>Ppl who judge others too much (we're all just living and trying our best)</li><li>Ppl</li><li>Worms</li></ul></section>`],
   names: ["i have two names", `<p>Hehe. <b>Beh Siu Li</b> and <b>Angelina Stephanie</b>.</p><p>Both are me.</p>`],
   window: ["out the window", `<p>I love learning languages. Right now it's Mandarin and Japanese.</p>`],
   telescope: ["look up", `<p>I love astronomy and physics, and I'm always open for conversations about them. Yesss.</p><p>Let's nerd out together.</p>`],
@@ -49,7 +60,7 @@ const POPS = {
   mic: ["secret found", `<p>I sing a lot. Like, a lot a lot.</p><div class="shots">${shot("sing_win", "choir competition")}${shot("sing_friends", "choir friends")}${shot("sing_mirror", "backstage")}</div>`, true],
   years: ["case file: college", `<p>Mini college years in photos</p><ol class="case">
     <li><h3>Year 1</h3><p>Choir and singer</p><div class="shots">${shot("sing_win", "competition day")}${shot("sing_friends", "choir friends")}</div></li>
-    <li><h3>Year 2</h3><p>Volunteering and committee</p><div class="shots">${shot("volunteer", "eco brick project")}</div></li>
+    <li><h3>Year 2</h3><p>Volunteering and committee</p><div class="shots">${shot("volunteer", "eco brick project")}${shot("committee", "committee days")}</div></li>
     <li><h3>Year 3</h3><p>Joining organizations, China exchange</p><div class="shots">${shot("china", "China")}${shot("consulting", "consulting")}</div></li>
     <li><h3>Year 4</h3><p>Now!! FFL and thesis</p><div class="shots">${shot("ffl", "FFL")}${shot("college", "thesis era")}</div></li></ol>`],
   gift: ["secret found", `<img class="big" src="assets/gift.webp" alt="A handmade blue and white flower bouquet"><p>I love making handmade gifts.</p>`, true],
@@ -111,7 +122,7 @@ function open(id) {
   const [title, body, secret] = POPS[id];
   $("#popTitle").textContent = title;
   $("#popBody").innerHTML = body;
-  pop.classList.toggle("wide", id === "years" || id === "mic");
+  pop.classList.toggle("wide", id === "years" || id === "mic" || id === "about");
   if (secret && !found.has(id)) {
     found.add(id);
     $("#found").textContent = found.size;
@@ -120,6 +131,12 @@ function open(id) {
   if (!pop.open) pop.showModal();
   $("#popBody").scrollTop = 0;
 }
+$("#popBody").addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-tab]");
+  if (!tab) return;
+  for (const t of pop.querySelectorAll("[data-tab]")) t.setAttribute("aria-pressed", t === tab);
+  for (const s of pop.querySelectorAll("[data-panel]")) s.hidden = s.dataset.panel !== tab.dataset.tab;
+});
 $("#popX").addEventListener("click", () => pop.close());
 pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
 pop.addEventListener("close", () => {
