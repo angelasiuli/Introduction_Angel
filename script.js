@@ -111,7 +111,7 @@ function open(id) {
   const [title, body, secret] = POPS[id];
   $("#popTitle").textContent = title;
   $("#popBody").innerHTML = body;
-  pop.classList.toggle("wide", id === "years");
+  pop.classList.toggle("wide", id === "years" || id === "mic");
   if (secret && !found.has(id)) {
     found.add(id);
     $("#found").textContent = found.size;
