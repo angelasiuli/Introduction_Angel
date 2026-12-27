@@ -11,10 +11,11 @@ const P = {
   telescope: [292, 513, 198, 235], headphones: [70, 438, 67, 84], lightstick: [146, 448, 81, 112], apple: [392, 422, 39, 44],
   skates: [1640, 343, 95, 82], mic: [1436, 382, 44, 88], controller: [1590, 426, 69, 44], sketch: [800, 458, 68, 62],
   mannequin: [1045, 445, 96, 320], palette: [1864, 404, 62, 70], bouquet: [912, 362, 126, 116], chibi: [715, 420, 107, 82],
-  letter: [585, 430, 76, 59], angel: [1147, 236, 298, 613], title: [865, 26, 511, 140],
+  letter: [585, 430, 76, 59], map: [30, 728, 230, 128], angel: [1147, 236, 298, 613], title: [865, 26, 511, 140],
 };
 
 const fig = (file, caption) => `<figure><img src="assets/${file}.webp" alt=""><figcaption>${caption}</figcaption></figure>`;
+const shot = (file, caption) => `<figure><img src="assets/${file}.webp" alt="${caption}"><figcaption>${caption}</figcaption></figure>`;
 const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const IG = link("https://www.instagram.com/angelasiuli", "Instagram");
 const IN = link("https://www.linkedin.com/in/beh-siu-li", "LinkedIn");
@@ -29,7 +30,7 @@ const POPS = {
   window: ["out the window", `<p>I love learning languages. Right now it's Mandarin and Japanese.</p>`],
   telescope: ["look up", `<p>I love astronomy and physics, and I'm always open for conversations about them. Yesss.</p><p>Let's nerd out together.</p>`],
   makeup: ["makeup desk", `<img class="big" src="assets/makeup.webp" alt="A pink makeup palette"><p>I love makeup and I'll give you good tips and recs, girliess.</p>`],
-  wardrobe: ["outfits i'd wear", `<div class="grid">${fig("outfit1", "soft pink")}${fig("outfit2", "polka bow")}${fig("outfit3", "grey day")}</div>`],
+  sewing: ["sewing corner", `<p>I'm learning how to sew right now. I love fashion.</p>`],
   books: ["my fav books", `<p>I love reading fiction and fantasy.</p><div class="grid" style="--cols:2">${fig("circe", "Circe, Madeline Miller")}${fig("cosmos", "Cosmos, Carl Sagan")}${fig("cruel", "The Cruel Prince")}${fig("sunrise", "Sunrise on the Reaping")}</div>`],
   music: ["music and movies", `<p>Current song: <b>Gnossienne No. 1</b></p>
     <p>I love classical music, but also a ton of other genres. Fun fact: I have over 480 playlists on Spotify.</p>
@@ -37,15 +38,20 @@ const POPS = {
     <p><b>movies and shows i like</b></p><div class="grid">${fig("alice", "Alice in Borderland")}${fig("blade", "Blade Runner")}${fig("interstellar", "Interstellar")}${fig("dune", "Dune")}${fig("demon", "Demon Slayer")}</div>`],
   games: ["player 2 wanted", `<p>I love playing games.</p><div class="grid contain">${fig("minecraft", "Minecraft")}${fig("genshin", "Genshin")}${fig("resident", "Resident Evil")}</div><p>I love horror even though I'm scared of it.</p>`],
   laptop: ["on my laptop", `<p>Work side of me:</p><div class="links">${IN}</div><p>Play side of me:</p><div class="grid contain">${fig("minecraft", "Minecraft")}${fig("genshin", "Genshin")}${fig("resident", "Resident Evil")}</div>`],
-  sketch: ["sketchbook", `<p>I love drawing.</p>`],
+  sketch: ["sketchbook", `<p>I love painting and designing.</p>`],
   skates: ["on ice", `<p>I love ice skating.</p>`],
   photos: ["hello hello", `<p>I love meeting new people. Yes, that includes you.</p>`],
-  letter: ["a letter for you", `<p>Pick one and DM me:</p><ul><li>"Let's nerd out together, I'm down"</li><li>a song I need to hear</li><li>a horror game to scare me with</li><li>"teach me your makeup ways"</li><li>"my headphones broke too"</li></ul><div class="links">${IG}${IN}${SPOTIFY}</div>`],
+  letter: ["ask me anything", `<p>Here are a few ideas, maybe? hehe</p><ul><li>"what's on repeat for you right now?"</li><li>"which horror game scared you most?"</li><li>"how was your China exchange?"</li><li>"what are you sewing?"</li><li>"wanna nerd out about space?"</li><li>"how do you keep breaking headphones??"</li></ul><div class="links">${IG}${IN}${SPOTIFY}</div>`],
   /* the five secrets */
   lightstick: ["secret found", `<p>I used to be a K-pop fan.</p>`, true],
   headphones: ["secret found", `<p>I've broken 8 headphones and earphones. Always the right side. Why??</p>`, true],
   apple: ["secret found", `<p>I have a genuine fear of worms.</p>`, true],
-  mic: ["secret found", `<p>I sing a lot. Like, a lot a lot.</p>`, true],
+  mic: ["secret found", `<p>I sing a lot. Like, a lot a lot.</p><div class="shots">${shot("sing_win", "choir competition")}${shot("sing_friends", "choir friends")}${shot("sing_mirror", "backstage")}</div>`, true],
+  years: ["case file: college", `<p>Mini college years in photos</p><ol class="case">
+    <li><h3>Year 1</h3><p>Choir and singer</p><div class="shots">${shot("sing_win", "competition day")}${shot("sing_friends", "choir friends")}</div></li>
+    <li><h3>Year 2</h3><p>Volunteering and committee</p><div class="shots">${shot("volunteer", "eco brick project")}</div></li>
+    <li><h3>Year 3</h3><p>Joining organizations, China exchange</p><div class="shots">${shot("china", "China")}${shot("consulting", "consulting")}</div></li>
+    <li><h3>Year 4</h3><p>Now!! FFL and thesis</p><div class="shots">${shot("ffl", "FFL")}${shot("college", "thesis era")}</div></li></ol>`],
   gift: ["secret found", `<img class="big" src="assets/gift.webp" alt="A handmade blue and white flower bouquet"><p>I love making handmade gifts.</p>`, true],
   all: ["you know too much", `<p>Okay, you found all five. Now you have to DM me.</p><div class="links">${IG}</div>`],
 };
@@ -58,7 +64,8 @@ const CLICK = [
   ["cd", "music", "music and movies"], ["telescope", "telescope", "telescope"], ["headphones", "headphones", "???"],
   ["lightstick", "lightstick", "???"], ["apple", "apple", "???"], ["mic", "mic", "???"], ["bouquet", "gift", "???"],
   ["skates", "skates", "ice skates"], ["controller", "games", "games"], ["sketch", "sketch", "sketchbook"],
-  ["mannequin", "wardrobe", "wardrobe"], ["palette", "makeup", "makeup desk"], ["letter", "letter", "love letter"],
+  ["mannequin", "sewing", "sewing"], ["palette", "makeup", "makeup desk"], ["letter", "letter", "ask me anything"],
+  ["map", "years", "my college map"],
   ["angel", "about", "about me"],
 ];
 const SECRETS = 5;
@@ -104,6 +111,7 @@ function open(id) {
   const [title, body, secret] = POPS[id];
   $("#popTitle").textContent = title;
   $("#popBody").innerHTML = body;
+  pop.classList.toggle("wide", id === "years");
   if (secret && !found.has(id)) {
     found.add(id);
     $("#found").textContent = found.size;
