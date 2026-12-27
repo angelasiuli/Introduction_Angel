@@ -207,3 +207,23 @@ document.addEventListener("click", (e) => {
   press.currentTime = 0;
   press.play().catch(() => {});
 }, true);
+
+/* look around: the room glides gently when the mouse is near the left or right side */
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+let pan = 0, panAt = 0, panning = false;
+function glide() {
+  const busy = !pan || pop.open || drag || scroller.inert;
+  if (busy) { panning = false; return; }
+  panAt = Math.max(0, Math.min(scroller.scrollWidth - scroller.clientWidth, panAt + pan));
+  scroller.scrollLeft = panAt;
+  requestAnimationFrame(glide);
+}
+window.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || calm.matches) return;
+  const x = e.clientX / window.innerWidth, edge = 0.22;
+  const depth = x < edge ? -(edge - x) / edge : x > 1 - edge ? (x - 1 + edge) / edge : 0;
+  /* stay still over things, so they are easy to click */
+  pan = e.target.closest("#scroller") && !e.target.closest(".item") ? depth * 4 : 0;
+  if (pan && !panning) { panning = true; panAt = scroller.scrollLeft; requestAnimationFrame(glide); }
+});
+document.documentElement.addEventListener("pointerleave", () => { pan = 0; });
