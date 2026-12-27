@@ -36,7 +36,7 @@ const POPS = {
       <li>I love healthy competition. I'm quite a competitive person, but sportsmanship is no. 1.</li>
       <li>I don't gatekeep, besides my fav underground artists lol. Let's grow together!!</li></ul></section>
     <section data-panel="likes" hidden><ul><li>COFFEE, samyang and soto</li><li>Cats</li><li>Meeting new people</li><li>Learning new things (I love learning)</li></ul></section>
-    <section data-panel="dislikes" hidden><ul><li>Ppl who judge others too much (we're all just living and trying our best)</li><li>Ppl</li><li>Worms</li></ul></section>`],
+    <section data-panel="dislikes" hidden><ul><li>Ppl who judge others too much (we're all just living and trying our best)</li><li>Worms</li></ul></section>`],
   names: ["i have two names", `<p>Hehe. <b>Beh Siu Li</b> and <b>Angelina Stephanie</b>.</p><p>Both are me.</p>`],
   window: ["out the window", `<p>I love learning languages. Right now it's Mandarin and Japanese.</p>`],
   telescope: ["look up", `<p>I love astronomy and physics, and I'm always open for conversations about them. Yesss.</p><p>Let's nerd out together.</p>`],
