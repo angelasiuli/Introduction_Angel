@@ -198,3 +198,12 @@ window.addEventListener("pointermove", (e) => {
 });
 window.addEventListener("pointerup", () => { drag = null; scroller.classList.remove("dragging"); });
 scroller.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
+
+/* a little press sound on every button and link */
+const press = new Audio("assets/click.mp3");
+press.preload = "auto";
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("button, a")) return;
+  press.currentTime = 0;
+  press.play().catch(() => {});
+}, true);
